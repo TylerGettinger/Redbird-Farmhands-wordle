@@ -25,7 +25,7 @@ export const LEVEL_NAMES = {
 // Families where a player can match at most one category. Such a family may
 // not appear on both axes (every crossing cell would be empty).
 export const EXCLUSIVE_FAMILIES = new Set([
-  "pos", "bats", "throws", "country", "origin", "state", "birthMonth", "birthYear",
+  "pos", "bats", "throws", "country", "origin", "state", "birthYear",
   "firstLetter", "lastLetter", "acquired", "draftRound", "draftYear", "college",
   "schoolType", "peak", "proDebut",
 ]);
@@ -33,7 +33,7 @@ export const EXCLUSIVE_FAMILIES = new Set([
 export const FAMILY_LABELS = {
   team: "Teams", level: "Levels", peak: "Highest level", pos: "Position", posGroup: "Position group",
   bats: "Bats", throws: "Throws", hand: "Handedness", origin: "Born in / outside U.S.",
-  country: "Birth country", state: "Birth state", birthMonth: "Birth month", birthYear: "Birth year",
+  country: "Birth country", state: "Birth state", birthYear: "Birth year",
   body: "Height & weight", acquired: "How acquired", draftRound: "Draft round", draftPick: "Draft pick",
   draftYear: "Draft year", schoolType: "Drafted from", college: "College", hitSeason: "Hitting — single season",
   hitCareer: "Hitting — career (MiLB)", pitSeason: "Pitching — single season", pitCareer: "Pitching — career (MiLB)",
@@ -41,8 +41,6 @@ export const FAMILY_LABELS = {
   firstLetter: "First name", lastLetter: "Last name", name: "Name", rank: "Prospect rank",
 };
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-  "August", "September", "October", "November", "December"];
 const POS_NAMES = {
   C: "Catcher", "1B": "First baseman", "2B": "Second baseman", "3B": "Third baseman", SS: "Shortstop",
   LF: "Left fielder", CF: "Center fielder", RF: "Right fielder", OF: "Outfielder", DH: "Designated hitter",
@@ -191,7 +189,6 @@ export function buildCategories(players, { refDate } = {}) {
   for (const st of distinct(players, (p) => (p.birthCountry === US ? p.birthState : null))) {
     add("state", st, `Born in ${st}`, (p) => p.birthCountry === US && p.birthState === st);
   }
-  MONTHS.forEach((m, i) => add("birthMonth", i + 1, `Born in ${m}`, (p) => p.birthDate && +p.birthDate.slice(5, 7) === i + 1));
   for (const y of distinct(players, (p) => (p.birthDate ? +p.birthDate.slice(0, 4) : null))) {
     add("birthYear", y, `Born in ${y}`, (p) => p.birthDate && +p.birthDate.slice(0, 4) === y);
   }

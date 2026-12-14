@@ -232,8 +232,8 @@ function showResults() {
 }
 $("btnShare").onclick = async () => {
   const score = state.cells.filter(Boolean).length;
-  const head = mode === "daily" ? `Redbird Grid ${title}` : "Redbird Grid (practice)";
-  const text = `${head}\n${score}/9\n${emoji()}\n${location.origin}${location.pathname}`;
+  const head = mode === "daily" ? `Redbird Farmhands Grid ${title}` : "Redbird Farmhands Grid (practice)";
+  const text = `${head}\n${score}/9\n${emoji()}\n@RedbirdFarmhand ${location.origin}${location.pathname}`;
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
     else { await navigator.clipboard.writeText(text); toast("Copied to clipboard"); }

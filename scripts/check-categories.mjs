@@ -31,8 +31,8 @@ console.log(`Valid row×column pairings:   ${gen.validPairs.toLocaleString()}`);
 const usableAll = eligible.filter((c, i) => gen.cross[i].reduce((a, b) => a + b, 0) >= 3).length;
 console.log(`Categories that can anchor a grid: ${usableAll}`);
 
-if (eligible.length < CONFIG.minCategories) {
-  console.error(`\n✗ Only ${eligible.length} usable categories (need ${CONFIG.minCategories}). Lower categories.minPlayers in scripts/config.mjs or add players.`);
+if (usableAll < CONFIG.minCategories) {
+  console.error(`\n✗ Only ${usableAll} categories can appear in a grid (need ${CONFIG.minCategories}). Lower grid.minAnswers or categories.minPlayers in scripts/config.mjs, or add players.`);
   process.exit(1);
 }
-console.log(`\n✓ ${eligible.length} usable categories (target ${CONFIG.minCategories}+)`);
+console.log(`\n✓ ${usableAll} categories can appear in a grid, every square with ${CONFIG.grid.minAnswers}+ answers (target ${CONFIG.minCategories}+)`);

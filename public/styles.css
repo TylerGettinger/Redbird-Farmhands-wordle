@@ -1,10 +1,13 @@
 :root {
-  --red: #c8102e;
-  --red-dark: #9e0b22;
-  --navy: #0f1f3d;
-  --cream: #f7f3ea;
-  --paper: #fffdf8;
-  --line: #e2dccd;
+  /* Colors from the Redbird Farmhands logo */
+  --red: #d1122f;        /* cardinal */
+  --red-dark: #a50d24;
+  --navy: #1b2732;       /* badge ring / banner */
+  --cream: #f3ead6;      /* lettering */
+  --paper: #fffaf0;
+  --line: #e2d4b4;
+  --wheat: #d9b064;      /* field */
+  --wood: #9c6f4a;       /* backboard */
   --ink: #1b2233;
   --muted: #6b6f7a;
   --ok: #c8102e;
@@ -37,14 +40,19 @@ button { font: inherit; cursor: pointer; }
   gap: 12px;
   flex-wrap: wrap;
   border-bottom: 5px solid var(--red);
+  box-shadow: 0 3px 0 var(--wheat);
 }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.brand .logo { height: 64px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.xlink { text-decoration: none; display: inline-flex; align-items: center; }
 .brand h1 {
   font-family: var(--display);
   font-size: 28px;
   margin: 0;
   letter-spacing: 0.5px;
 }
-.brand h1 span { color: #ff5a6e; }
+.brand h1 { text-transform: uppercase; letter-spacing: 1.5px; color: var(--cream); }
+.brand h1 span { color: var(--wheat); }
 .brand .sub { margin: 2px 0 0; font-size: 13px; opacity: 0.75; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .top .ghost { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
@@ -65,6 +73,7 @@ button { font: inherit; cursor: pointer; }
 .small { padding: 6px 14px; font-size: 13px; }
 
 .banner {
+  margin-top: 3px;
   background: #fff4cf;
   border-bottom: 1px solid #ecd78a;
   padding: 8px 20px;
@@ -127,7 +136,7 @@ main {
 .cell .pname { font-weight: 700; font-size: 14px; line-height: 1.15; }
 .cell .pmeta { font-size: 11px; opacity: 0.85; margin-top: 4px; }
 .cell .rarity { font-size: 10px; opacity: 0.85; margin-top: 3px; }
-.cell.locked:not(.filled) { background: #efe9dc; }
+.cell.locked:not(.filled) { background: #ece1c6; }
 .cell.locked:not(.filled)::after { content: "?"; font-family: var(--display); color: var(--muted); font-size: 22px; }
 .cell.shake { animation: shake 0.35s; border-color: var(--red); }
 @keyframes shake {
@@ -144,10 +153,10 @@ footer a { color: var(--navy); }
   border: none; border-radius: 16px; padding: 0;
   width: min(480px, calc(100vw - 24px));
   max-height: min(640px, calc(100vh - 40px));
-  box-shadow: 0 20px 60px rgba(15, 31, 61, 0.35);
+  box-shadow: 0 20px 60px rgba(27, 39, 50, 0.4);
   background: var(--paper); color: var(--ink);
 }
-.dlg::backdrop { background: rgba(15, 31, 61, 0.55); }
+.dlg::backdrop { background: rgba(27, 39, 50, 0.6); }
 .dlg[open] { display: flex; flex-direction: column; }
 .dlgHead {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
@@ -167,7 +176,7 @@ footer a { color: var(--navy); }
   padding: 9px 10px; border-radius: 8px;
   display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
 }
-.results li button:hover, .results li button.active { background: #f3ecdd; }
+.results li button:hover, .results li button.active { background: #f1e5c8; }
 .results li button:disabled { opacity: 0.4; cursor: default; }
 .results .meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .results .empty { padding: 12px; color: var(--muted); font-size: 14px; }
@@ -197,4 +206,6 @@ footer a { color: var(--navy); }
   .cell .pmeta { font-size: 10px; }
   .corner .num { font-size: 30px; }
   .brand h1 { font-size: 23px; }
+  .brand .logo { height: 50px; }
+  .xlink { display: none !important; }
 }

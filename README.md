@@ -1,4 +1,6 @@
-# Redbird Grid
+# Redbird Farmhands Grid
+
+By [@RedbirdFarmhand](https://x.com/RedbirdFarmhand).
 
 A daily 3×3 grid game about St. Louis Cardinals prospects, like Immaculate Grid. For each square, name a prospect who fits both the row and the column.
 

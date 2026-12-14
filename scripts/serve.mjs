@@ -21,4 +21,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404); res.end("Not found");
   }
-}).listen(port, () => console.log(`Redbird Grid running at http://localhost:${port}`));
+}).listen(port, () => console.log(`Redbird Farmhands Grid running at http://localhost:${port}`));

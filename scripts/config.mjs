@@ -10,24 +10,24 @@ export const CONFIG = {
 
   // Categories
   categories: {
-    minPlayers: 3,                  // a category needs at least this many players
+    minPlayers: 7,                  // a category needs at least this many players
     maxShare: 0.75,                 // ...and can't match more than 75% of all players
   },
   minCategories: 150,               // `npm run check` fails below this
 
   // Grids
   grid: {
-    minAnswers: 2,                  // each cell needs 2+ correct players
+    minAnswers: 7,                  // each square needs 7+ correct players
     maxPerFamily: 2,                // at most 2 categories of one kind per grid
     familyMax: {                    // ...except these, max 1 per grid
-      firstLetter: 1, lastLetter: 1, birthMonth: 1, birthYear: 1, state: 1, college: 1,
+      firstLetter: 1, lastLetter: 1, birthYear: 1, state: 1, college: 1,
       proDebut: 1, draftYear: 1, name: 1, age: 1, body: 1,
     },
   },
   // How often each kind of category shows up (1 = normal). Trivia-style
   // categories are dialed down so grids feel like baseball first.
   familyWeights: {
-    firstLetter: 0.25, lastLetter: 0.25, birthMonth: 0.4, birthYear: 0.5, name: 0.5,
+    firstLetter: 0.25, lastLetter: 0.25, birthYear: 0.5, name: 0.5,
     team: 1.6, level: 1.2, hitSeason: 1.3, pitSeason: 1.3, draftRound: 1.2,
   },
   daysAhead: 365,                   // how many daily puzzles to pre-build

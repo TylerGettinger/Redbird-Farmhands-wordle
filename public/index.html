@@ -3,24 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redbird Grid — Cardinals Prospects Grid Game</title>
+  <title>Redbird Farmhands Grid — Daily Cardinals Prospects Game</title>
   <meta name="description" content="A daily 3×3 grid game about St. Louis Cardinals prospects. Fan-made.">
-  <meta property="og:title" content="Redbird Grid">
+  <meta property="og:title" content="Redbird Farmhands Grid">
+  <meta name="twitter:site" content="@RedbirdFarmhand">
   <meta property="og:description" content="Name a Cardinals prospect for every square.">
-  <meta name="theme-color" content="#0f1f3d">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c8102e'/><path d='M22 34h56M22 50h56M22 66h56M38 20v60M62 20v60' stroke='%23fff' stroke-width='6'/></svg>">
+  <meta name="theme-color" content="#1b2732">
+  <meta property="og:image" content="/logo.png">
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <h1>Redbird <span>Grid</span></h1>
-      <p class="sub">Cardinals prospects, every day</p>
-    </div>
+    <a class="brand" href="./">
+      <img class="logo" src="logo.png" alt="" onerror="this.remove()">
+      <div>
+        <h1>Redbird <span>Farmhands</span></h1>
+        <p class="sub">The daily Cardinals prospects grid</p>
+      </div>
+    </a>
     <nav class="actions">
       <button class="ghost" id="btnHelp" aria-label="How to play">How to play</button>
       <button class="ghost" id="btnPractice">Practice grid</button>
       <button class="ghost hidden" id="btnDaily">Back to daily</button>
+      <a class="ghost xlink" href="https://x.com/RedbirdFarmhand" target="_blank" rel="noopener" aria-label="Follow Redbird Farmhands on X">𝕏 @RedbirdFarmhand</a>
     </nav>
   </header>
 
@@ -44,6 +52,7 @@
   </main>
 
   <footer>
+    A <a href="https://x.com/RedbirdFarmhand" target="_blank" rel="noopener">Redbird Farmhands</a> game ·
     <a href="categories.html">All categories</a> ·
     Fan-made. Not affiliated with MLB or the St. Louis Cardinals.
     <span id="dataNote"></span>
