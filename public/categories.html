@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All categories — Redbird Grid</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+    .summary { font-size: 15px; margin-bottom: 18px; }
+    .fam { background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+    .fam h2 { font-family: var(--display); font-size: 17px; margin: 0 0 8px; color: var(--navy); }
+    .fam h2 small { color: var(--red); font-family: var(--body); font-size: 12px; margin-left: 6px; }
+    .fam ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; }
+    .fam li { font-size: 13.5px; padding: 3px 0; display: flex; justify-content: space-between; gap: 8px; break-inside: avoid; }
+    .fam li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) { .fam ul { columns: 1; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><h1>Redbird <span>Grid</span></h1><p class="sub">Every category in the pool</p></div>
+    <nav class="actions"><a class="ghost" style="text-decoration:none" href="./">Play</a></nav>
+  </header>
+  <div class="wrap">
+    <p class="summary" id="summary">Loading…</p>
+    <div id="list"></div>
+  </div>
+  <script type="module">
+    import { eligibleCategories, FAMILY_LABELS } from "./js/categories.js";
+    import { GridGenerator } from "./js/generator.js";
+    const [pdata, puz] = await Promise.all([
+      fetch("data/players.json").then((r) => r.json()),
+      fetch("data/puzzles.json").then((r) => r.json()).catch(() => ({ config: {} })),
+    ]);
+    const cfg = puz.config || {};
+    const { eligible } = eligibleCategories(pdata.players, { ...(cfg.categories || {}), refDate: pdata.meta.refDate });
+    const gen = new GridGenerator(eligible, cfg.grid || {});
+    document.getElementById("summary").innerHTML =
+      `<b>${eligible.length}</b> categories, all usable on either axis · <b>${gen.validPairs.toLocaleString()}</b> valid row × column pairings · ${pdata.players.length} players` +
+      (pdata.meta.sample ? " · <b>sample data</b>" : "") + ". The number is how many players fit each category.";
+    const byFam = new Map();
+    for (const c of eligible) byFam.set(c.family, (byFam.get(c.family) || []).concat(c));
+    const list = document.getElementById("list");
+    for (const [fam, cats] of byFam) {
+      const box = document.createElement("section");
+      box.className = "fam";
+      box.innerHTML = `<h2>${FAMILY_LABELS[fam] || fam}<small>${cats.length}</small></h2><ul></ul>`;
+      for (const c of cats) {
+        const li = document.createElement("li");
+        li.innerHTML = "<span></span><span></span>";
+        li.firstChild.textContent = c.label;
+        li.lastChild.textContent = c.members.length;
+        box.querySelector("ul").append(li);
+      }
+      list.append(box);
+    }
+  </script>
+</body>
+</html>

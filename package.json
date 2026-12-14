@@ -1,0 +1,15 @@
+{
+  "name": "redbird-grid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cardinals prospects grid game. Static site, no dependencies.",
+  "scripts": {
+    "fetch": "node scripts/fetch-players.mjs",
+    "sample": "node scripts/make-sample-data.mjs",
+    "puzzles": "node scripts/build-puzzles.mjs",
+    "check": "node scripts/check-categories.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

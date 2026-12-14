@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redbird Grid — Cardinals Prospects Grid Game</title>
+  <meta name="description" content="A daily 3×3 grid game about St. Louis Cardinals prospects. Fan-made.">
+  <meta property="og:title" content="Redbird Grid">
+  <meta property="og:description" content="Name a Cardinals prospect for every square.">
+  <meta name="theme-color" content="#0f1f3d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c8102e'/><path d='M22 34h56M22 50h56M22 66h56M38 20v60M62 20v60' stroke='%23fff' stroke-width='6'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Redbird <span>Grid</span></h1>
+      <p class="sub">Cardinals prospects, every day</p>
+    </div>
+    <nav class="actions">
+      <button class="ghost" id="btnHelp" aria-label="How to play">How to play</button>
+      <button class="ghost" id="btnPractice">Practice grid</button>
+      <button class="ghost hidden" id="btnDaily">Back to daily</button>
+    </nav>
+  </header>
+
+  <div id="sampleBanner" class="banner hidden">
+    Sample data. These players are made up. Run <code>npm run fetch</code> to load the real Cardinals farm system.
+  </div>
+
+  <main>
+    <div class="dateRow">
+      <button class="arrow" id="prevDay" aria-label="Previous puzzle">‹</button>
+      <div id="puzzleTitle" class="puzzleTitle">Loading…</div>
+      <button class="arrow" id="nextDay" aria-label="Next puzzle">›</button>
+    </div>
+
+    <section id="grid" class="grid" aria-label="Game grid"></section>
+
+    <div class="below">
+      <button id="btnGiveUp" class="ghost small">Give up</button>
+      <button id="btnResults" class="primary small hidden">See results</button>
+    </div>
+  </main>
+
+  <footer>
+    <a href="categories.html">All categories</a> ·
+    Fan-made. Not affiliated with MLB or the St. Louis Cardinals.
+    <span id="dataNote"></span>
+  </footer>
+
+  <!-- Player search -->
+  <dialog id="searchDlg" class="dlg">
+    <form method="dialog" class="dlgHead">
+      <div id="searchPrompt" class="prompt"></div>
+      <button class="x" aria-label="Close">✕</button>
+    </form>
+    <input id="searchInput" type="search" placeholder="Search prospects…" autocomplete="off" spellcheck="false">
+    <ul id="searchResults" class="results" role="listbox"></ul>
+  </dialog>
+
+  <!-- Answers for a cell -->
+  <dialog id="answersDlg" class="dlg">
+    <form method="dialog" class="dlgHead">
+      <div id="answersPrompt" class="prompt"></div>
+      <button class="x" aria-label="Close">✕</button>
+    </form>
+    <ul id="answersList" class="results answers"></ul>
+  </dialog>
+
+  <!-- Results -->
+  <dialog id="resultsDlg" class="dlg">
+    <form method="dialog" class="dlgHead">
+      <div class="prompt">Results</div>
+      <button class="x" aria-label="Close">✕</button>
+    </form>
+    <div class="score" id="scoreBig"></div>
+    <pre class="emoji" id="emojiGrid"></pre>
+    <div class="row">
+      <button class="primary" id="btnShare">Share</button>
+      <button class="ghost" id="btnAnswers">Show all answers</button>
+    </div>
+    <p class="hint">Tap any square to see every player who fits it.</p>
+  </dialog>
+
+  <!-- Help -->
+  <dialog id="helpDlg" class="dlg">
+    <form method="dialog" class="dlgHead">
+      <div class="prompt">How to play</div>
+      <button class="x" aria-label="Close">✕</button>
+    </form>
+    <ul class="help">
+      <li>Pick a Cardinals prospect who fits <b>both</b> the row and the column for each square.</li>
+      <li>You get <b>9 guesses</b>. A wrong guess still uses one up.</li>
+      <li>Each player can be used only once per grid.</li>
+      <li>"Season" stats add up all of a player's minor-league stops in one year. "Career" stats count minor leagues only.</li>
+      <li>Starter or reliever depends on whether most of a pitcher's games were starts. 1st-round picks include comp and supplemental picks.</li>
+      <li>A new grid comes out every day. Use <b>Practice grid</b> to play as many as you want.</li>
+    </ul>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

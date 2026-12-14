@@ -1,0 +1,7 @@
+{
+  "_help": "Manual fixes applied by `npm run fetch`. Keys can be a player's full name or MLB id. Examples -> top30: {\"Jane Doe\": 4}, include/exclude: [123456], patch: {\"Jane Doe\": {\"pos\": \"SS\"}}",
+  "top30": {},
+  "include": [],
+  "exclude": [],
+  "patch": {}
+}
